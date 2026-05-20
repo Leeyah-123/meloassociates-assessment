@@ -1,0 +1,8 @@
+allowBuilds:
+  sharp: set this to true or false
+  unrs-resolver: set this to true or false
+onlyBuiltDependencies:
+  - '@google/genai'
+  - protobufjs
+  - sharp@0.34.5
+  - unrs-resolver@1.12.1
