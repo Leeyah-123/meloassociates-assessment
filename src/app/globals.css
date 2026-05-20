@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Define class-based dark mode variant for Tailwind CSS v4 */
+@variant dark (&:where(.dark, .dark *));
+
 /* ─────────────────────────────────────────────
    Design tokens
 ───────────────────────────────────────────── */
@@ -8,18 +11,25 @@
   --foreground: #111827;
 }
 
+/* Explicit class override for Dark theme */
+:root.dark {
+  --background: #030712;
+  --foreground: #f9fafb;
+}
+
+/* System dark theme preference — enabled if not explicitly overridden by .light */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #030712;
+    --foreground: #f9fafb;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #030712;
-    --foreground: #f9fafb;
-  }
 }
 
 /* ─────────────────────────────────────────────
@@ -44,6 +54,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 button:not(:disabled) {

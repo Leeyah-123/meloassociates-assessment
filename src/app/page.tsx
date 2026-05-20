@@ -5,6 +5,7 @@ import { JobTitleForm } from "@/components/JobTitleForm";
 import { QuestionList } from "@/components/QuestionList";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { ErrorMessage } from "@/components/ErrorMessage";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 /**
  * Main interview question generator page.
@@ -34,21 +35,24 @@ export default function Home() {
 
       {/* Page header */}
       <header className="border-b border-neutral-100 dark:border-neutral-800 bg-white dark:bg-neutral-900">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
-          <div
-            className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center flex-shrink-0"
-            aria-hidden="true"
-          >
-            <BriefcaseIcon className="w-4 h-4 text-white" />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div
+              className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center flex-shrink-0"
+              aria-hidden="true"
+            >
+              <BriefcaseIcon className="w-4 h-4 text-white" />
+            </div>
+            <div>
+              <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                InterviewIQ
+              </span>
+              <span className="hidden sm:inline text-sm text-neutral-400 dark:text-neutral-500 ml-2">
+                AI-powered interview question generator
+              </span>
+            </div>
           </div>
-          <div>
-            <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-              InterviewIQ
-            </span>
-            <span className="hidden sm:inline text-sm text-neutral-400 dark:text-neutral-500 ml-2">
-              AI-powered interview question generator
-            </span>
-          </div>
+          <ThemeSwitcher />
         </div>
       </header>
 
