@@ -46,7 +46,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-button {
+button:not(:disabled) {
   cursor: pointer;
 }
 
@@ -106,30 +106,27 @@ button {
   0% {
     background-position: -200% 0;
   }
+
   100% {
     background-position: 200% 0;
   }
 }
 
 .shimmer-bg {
-  background: linear-gradient(
-    90deg,
-    #f3f4f6 25%,
-    #e5e7eb 37%,
-    #f3f4f6 63%
-  );
+  background: linear-gradient(90deg,
+      #f3f4f6 25%,
+      #e5e7eb 37%,
+      #f3f4f6 63%);
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
 }
 
 @media (prefers-color-scheme: dark) {
   .shimmer-bg {
-    background: linear-gradient(
-      90deg,
-      #1e293b 25%,
-      #334155 37%,
-      #1e293b 63%
-    );
+    background: linear-gradient(90deg,
+        #1e293b 25%,
+        #334155 37%,
+        #1e293b 63%);
     background-size: 200% 100%;
   }
 }
@@ -139,6 +136,7 @@ button {
     animation: none !important;
     background: #f3f4f6;
   }
+
   @media (prefers-color-scheme: dark) {
     .shimmer-bg {
       background: #1e293b;

@@ -77,7 +77,7 @@ export function JobTitleForm({
                 "text-white",
                 "focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2",
                 "dark:focus:ring-offset-neutral-950",
-                "disabled:opacity-40 disabled:cursor-not-allowed",
+                "disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-indigo-600 disabled:hover:text-white disabled:active:bg-indigo-600 disabled:active:scale-100",
                 "transition-all duration-150",
                 "min-h-[48px] whitespace-nowrap",
                 "motion-safe:active:scale-95",
