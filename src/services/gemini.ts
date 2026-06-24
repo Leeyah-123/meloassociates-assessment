@@ -23,7 +23,7 @@ export async function generateInterviewQuestions(
     const ai = new GoogleGenAI({ apiKey });
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite",
       contents: buildUserPrompt(jobTitle),
       config: {
         systemInstruction: buildSystemPrompt(),
